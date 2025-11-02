@@ -1,0 +1,20 @@
+[project]
+name = "sublime-mise-tasks"
+version = "0.1.0"
+description = ""
+authors = [{ name = "Alan Reyes" }]
+requires-python = ">=3.8,<3.9"
+readme = "README.md"
+
+[dependency-groups]
+dev = [
+    "black>=24.8.0",
+    "isort>=5.13,<6",
+    "pyright>=1.1.393,<2",
+]
+
+[tool.uv]
+package = false
+
+[tool.isort]
+profile = "black"

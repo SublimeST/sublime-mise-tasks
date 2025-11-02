@@ -1,0 +1,52 @@
+[tools]
+editorconfig-checker = "3.4"
+python = "3.8"
+ruff = "0.14"
+uv = "0.8"
+
+[tasks.setup]
+run = [
+  "uv sync"
+]
+
+
+[tasks."check:black"]
+run = "poetry run black --check ."
+
+[tasks."check:ec"]
+run = "ec"
+
+[tasks."check:isort"]
+run = "poetry run isort --check ."
+
+[tasks."check:pyright"]
+run = "poetry run pyright"
+
+[tasks."check:ruff"]
+run = "ruff check"
+
+[tasks."fix:black"]
+run = "poetry run black ."
+
+[tasks."fix:isort"]
+run = "poetry run isort ."
+
+[tasks."fix:ruff"]
+run = "ruff check --fix"
+
+[tasks.check]
+depends = [
+    "check:ec",
+    "check:pyright",
+    "check:ruff",
+    "check:isort",
+    "check:black",
+]
+
+[tasks.fix]
+run = [
+    { task = "fix:ruff" },
+    { task = "fix:black" },
+    { task = "fix:isort" },
+]
+

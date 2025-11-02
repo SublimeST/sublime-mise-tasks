@@ -1,0 +1,13 @@
+[
+    {
+        "caption": "Mise Tasks: Run task",
+        "command": "mise_tasks_run_task"
+    },
+    {
+        "caption": "Mie Task: Cancel running task",
+        "command": "mise_tasks_run_task",
+        "args": {
+          "kill": true
+        }
+    }
+]
